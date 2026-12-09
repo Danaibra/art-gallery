@@ -82,7 +82,7 @@ if ($user === null) {
     <?php require __DIR__ . '/structureOfPages/' . $slug . '.php'; ?>
 </main>
 
-<footer class="border-top py-4 mt-5">
+<footer class="border-top py-4">
     <div class="container">
         <h2 class="h6 text-uppercase text-muted mb-3">Popular painters</h2>
         <div id="popular-artists" class="d-flex flex-wrap gap-4"></div>

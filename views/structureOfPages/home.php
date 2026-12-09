@@ -13,13 +13,13 @@
     <h2 class="text-center" id="how-title" style="margin-bottom: 30px;">How it works</h2>
 
     <div class="row text-center">
-        <div class="col-md-4">
+        <div class="col-md-4 mb-4 mb-md-0">
             <span class="step-number">1</span>
             <h3>Browse</h3>
             <p>Discover artists and artworks.</p>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-4 mb-4 mb-md-0">
             <span class="step-number">2</span>
             <h3>Save</h3>
             <p>Tap the heart on works you like.</p>
