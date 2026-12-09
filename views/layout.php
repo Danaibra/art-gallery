@@ -50,12 +50,12 @@ if ($user === null) {
                         ?>
 
                         <?php if ($key === 'search'): ?>
-                            <li class="nav-item">
+                            <li class="nav-item position-relative">
                                 <button class="nav-link nav-button" type="button" data-search-toggle
                                         aria-expanded="false" aria-controls="search-form">Search</button>
                                 <form id="search-form" action="index.php" method="get" role="search" hidden>
                                     <input type="hidden" name="page" value="artworks">
-                                    <input class="form-control form-control-sm" type="search" name="q" aria-label="Search artworks">
+                                    <input class="form-control form-control-sm" type="search" name="q" placeholder="Search artworks..." aria-label="Search artworks">
                                 </form>
                             </li>
                         <?php else: ?>

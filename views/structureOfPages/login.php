@@ -18,7 +18,10 @@
             </div>
             <div>
                 <label class="form-label" for="login-password">Password</label>
-                <input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password">
+                <div class="input-group">
+                    <input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password aria-label="Show password">Show</button>
+                </div>
             </div>
 
             <div class="text-danger small" data-message role="alert"></div>
@@ -51,11 +54,17 @@
             <input type="hidden" id="reset-token" name="token" value="">
             <div>
                 <label class="form-label" for="reset-password">New password * (min. 8 characters)</label>
-                <input class="form-control" id="reset-password" name="password" type="password" autocomplete="new-password">
+                <div class="input-group">
+                    <input class="form-control" id="reset-password" name="password" type="password" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password aria-label="Show password">Show</button>
+                </div>
             </div>
             <div>
                 <label class="form-label" for="reset-confirm">Confirm new password *</label>
-                <input class="form-control" id="reset-confirm" name="confirm_password" type="password" autocomplete="new-password">
+                <div class="input-group">
+                    <input class="form-control" id="reset-confirm" name="confirm_password" type="password" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password aria-label="Show password">Show</button>
+                </div>
             </div>
 
             <div class="small" data-message role="alert"></div>
@@ -78,11 +87,17 @@
             </div>
             <div>
                 <label class="form-label" for="register-password">Password * (min. 8 characters)</label>
-                <input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password">
+                <div class="input-group">
+                    <input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password aria-label="Show password">Show</button>
+                </div>
             </div>
             <div>
                 <label class="form-label" for="register-confirm">Confirm password *</label>
-                <input class="form-control" id="register-confirm" name="confirm_password" type="password" autocomplete="new-password">
+                <div class="input-group">
+                    <input class="form-control" id="register-confirm" name="confirm_password" type="password" autocomplete="new-password">
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password aria-label="Show password">Show</button>
+                </div>
             </div>
 
             <div class="text-danger small" data-message role="alert"></div>

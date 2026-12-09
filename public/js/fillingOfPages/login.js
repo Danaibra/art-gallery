@@ -88,6 +88,17 @@ for (let i = 0; i < forms.length; i++) {
     });
 }
 
+const passwordToggles = document.querySelectorAll('[data-toggle-password]');
+for (let i = 0; i < passwordToggles.length; i++) {
+    passwordToggles[i].addEventListener('click', function () {
+        const input = passwordToggles[i].previousElementSibling;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        passwordToggles[i].textContent = show ? 'Hide' : 'Show';
+        passwordToggles[i].setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+}
+
 const resetToken = new URLSearchParams(location.search).get('token');
 if (resetToken && resetTokenInput) {
     resetTokenInput.value = resetToken;

@@ -29,6 +29,26 @@ body {
     border: 0;
 }
 
+#search-form {
+    margin-top: 0.5rem;
+}
+
+@media (min-width: 992px) {
+    #search-form {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        min-width: 220px;
+        margin-top: 0.25rem;
+        padding: 0.5rem;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+}
+
 .step-number {
     display: inline-block;
     width: 40px;
