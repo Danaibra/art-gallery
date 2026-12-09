@@ -49,3 +49,9 @@ return [
         ],
     ],
 ];
+$localConfig = __DIR__ . '/config.local.php';
+if (file_exists($localConfig)) {
+    $config = array_replace_recursive($config, require $localConfig);
+}
+
+return $config;
