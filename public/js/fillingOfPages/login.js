@@ -104,3 +104,19 @@ if (resetToken && resetTokenInput) {
     resetTokenInput.value = resetToken;
     showView('reset');
 }
+const passwordToggles = document.querySelectorAll('[data-toggle-password]');
+for (let i = 0; i < passwordToggles.length; i++) {
+    const input = passwordToggles[i].previousElementSibling;
+
+    // Show password by default while typing
+    input.type = 'text';
+    passwordToggles[i].textContent = 'Hide';
+    passwordToggles[i].setAttribute('aria-label', 'Hide password');
+
+    passwordToggles[i].addEventListener('click', function () {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        passwordToggles[i].textContent = show ? 'Hide' : 'Show';
+        passwordToggles[i].setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+}
