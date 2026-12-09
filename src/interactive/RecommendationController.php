@@ -98,7 +98,7 @@ class RecommendationController
         }
 
         $model = !empty($this->gemini['model']) ? $this->gemini['model'] : 'gemini-2.5-flash';
-        $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent';
+        $url = 'https://aiplatform.googleapis.com/v1/publishers/google/models/' . rawurlencode($model) . ':generateContent';
 
         // Ask Gemini to reply strictly in JSON with {ids: [...], reason: "..."}
         $body = [
