@@ -8,7 +8,8 @@ require_once __DIR__ . '/../database/FavoriteRepository.php';
 require_once __DIR__ . '/../database/UserRepository.php';
 
 // Keep the session cookie hidden from JavaScript and safer against cross-site requests
-$isHttps = !empty($_SERVER['HTTPS']);
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'Lax',

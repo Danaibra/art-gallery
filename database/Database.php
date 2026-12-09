@@ -50,7 +50,12 @@ class Database
     private function connection()
     {
         if ($this->pdo === null) {
-            $dsn = 'mysql:host=' . $this->settings['host']
+            // Use unix_socket for Google Cloud SQL (/cloudsql/...), otherwise normal TCP host
+            $hostPart = strpos($this->settings['host'], '/') === 0
+                ? 'unix_socket=' . $this->settings['host']
+                : 'host=' . $this->settings['host'];
+
+            $dsn = 'mysql:' . $hostPart
                 . ';dbname=' . $this->settings['name']
                 . ';charset=' . $this->settings['charset'];
 

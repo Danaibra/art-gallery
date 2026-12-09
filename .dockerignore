@@ -1,0 +1,7 @@
+.git
+.gitignore
+README.md
+config/config.local.php
+public/uploads/*
+!public/uploads/.htaccess
+!public/uploads/.gitkeep
