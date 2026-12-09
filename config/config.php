@@ -1,6 +1,6 @@
 <?php
 
-return [
+$config = [
     'db' => [
         'host' => getenv('DB_HOST') ?: '127.0.0.1',
         'name' => getenv('DB_NAME') ?: 'art_gallery',
@@ -15,15 +15,16 @@ return [
     ],
 
     'mail' => [
-        'host' => 'smtp.gmail.com',
-        'port' => 587,
-        'encryption' => 'tls',
-        'username' => 'your-email@gmail.com',
-        'password' => 'your-app-password',
-        'from_email' => 'your-email@gmail.com',
-        'from_name' => 'Art Gallery',
-        'app_url' => '',
-    ],
+            'app_url' => getenv('APP_URL') ?: 'http://localhost/art-gallery/public',
+            'host' => getenv('MAIL_HOST') ?: '',
+            'port' => 587,
+            'encryption' => 'tls',
+            'username' => getenv('MAIL_USERNAME') ?: '',
+            'password' => getenv('MAIL_PASSWORD') ?: '',
+            'from_email' => getenv('MAIL_FROM') ?: 'no-reply@artgallery.local',
+            'from_name' => 'Art Gallery',
+            'reset_minutes' => 60,
+        ],
 
     'upload' => [
         'dir' => __DIR__ . '/../public/uploads',
