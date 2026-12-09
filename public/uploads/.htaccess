@@ -1,0 +1,4 @@
+# Uploaded files must never be executed as PHP code
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

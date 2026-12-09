@@ -1,0 +1,22 @@
+# Do not show the list of files of a folder
+Options -Indexes
+DirectoryIndex index.php
+
+# Nobody can open files that start with a dot (like .htaccess)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Extra security headers (work only if mod_headers is on)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Allow uploads of up to 5 MB (PHP default is only 2 MB)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 6M
+    php_value post_max_size 8M
+    php_flag display_errors off
+</IfModule>
