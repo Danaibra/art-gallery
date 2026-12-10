@@ -10,7 +10,7 @@ Web application for exploring classical paintings and artists, saving favourites
 - **Gemini AI Recommendations:** Describe what kind of art you like on the Artworks page and get curated recommendations from the gallery catalogue.
 - **User Accounts & Favourites:** Register, log in, reset forgotten passwords via email (SMTP), and save favourite artworks to your Profile.
 - **Interactive Games:**
-  - **Puzzle:** Flip and rotate 4×4 painting tiles into the correct orientation.
+  - **Puzzle:** Flip and rotate painting (9 pieces) tiles into the correct orientation.
   - **Zoom:** Pan around a zoomed-in painting and find its centre.
 - **Admin Panel:** Create, edit, and delete artists and artworks with image upload validation (JPG/PNG, max 5 MB).
 
