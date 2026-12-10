@@ -89,11 +89,8 @@ for (let i = 0; i < forms.length; i++) {
 }
 
 const resetToken = new URLSearchParams(location.search).get('token');
-if (resetToken) {
-    const tokenField = document.getElementById('reset-token');
-    if (tokenField) {
-            tokenField.value = resetToken;
-        }
+if (resetToken && resetTokenInput) {
+    resetTokenInput.value = resetToken;
     showView('reset');
     }
 
@@ -110,4 +107,3 @@ document.addEventListener('click', function (event) {
     toggleBtn.textContent = show ? 'Hide' : 'Show';
     toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
 });
-}
