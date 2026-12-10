@@ -100,15 +100,19 @@ for (let i = 0; i < passwordToggles.length; i++) {
 }
 
 const resetToken = new URLSearchParams(location.search).get('token');
-if (resetToken && resetTokenInput) {
-    resetTokenInput.value = resetToken;
+if (resetToken) {
+    const tokenField = document.getElementById('reset-token');
+    if (tokenField) {
+            tokenField.value = resetToken;
+        }
     showView('reset');
+
 document.addEventListener('click', function (event) {
     const toggleBtn = event.target.closest('[data-toggle-password]');
     if (!toggleBtn) return;
 
     const group = toggleBtn.closest('.input-group');
-    const input = group ? group.querySelector('input') : null;
+    const input = group ? group.querySelector('input') : toggleBtn.previousElementSibling;
     if (!input) return;
 
     const show = input.type === 'password';
