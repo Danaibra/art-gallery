@@ -14,47 +14,7 @@ Web application for exploring classical paintings and artists, saving favourites
   - **Zoom:** Pan around a zoomed-in painting and find its centre.
 - **Admin Panel:** Create, edit, and delete artists and artworks with image upload validation (JPG/PNG, max 5 MB).
 
-## Run Locally (PHP + MySQL)
 
-1. Make sure **PHP 8+** (with `pdo_mysql`, `curl`, and `fileinfo` extensions) and **MySQL** are installed.
-2. Import `database/schema.sql` and `database/seed.sql` into MySQL:
-   ```bash
-   mysql -u root -p < database/schema.sql
-   mysql -u root -p art_gallery < database/seed.sql
-   ```
-3. Create `config/config.local.php` (ignored by Git) with your database settings (if different from defaults) and your Gemini API key:
-   ```php
-   <?php
-   return [
-       'gemini' => [
-           'key' => 'YOUR_GEMINI_API_KEY',
-       ],
-   ];
-   ```
-4. Create the first admin account:
-   ```bash
-   php bin/create-admin.php "Admin" admin@example.com "YourStrongPassword"
-   ```
-5. Start PHP's built-in server from the project root and open `http://localhost:8000`:
-   ```bash
-   php -S localhost:8000 -t public
-   ```
-
-## Deploying to Google Cloud
-
-Do not commit real passwords or API keys to GitHub. `config/config.php` supports environment variables for cloud deployment:
-
-- `DB_HOST` — Cloud SQL / database host
-- `DB_NAME` — database name (`art_gallery`)
-- `DB_USER` — database username
-- `DB_PASS` — database password
-- `GEMINI_API_KEY` — Google Gemini API key
-
-## Planned Improvements
-
-- Deploy the application and MySQL database to Google Cloud.
-- Store uploaded artwork images in cloud object storage (e.g., Google Cloud Storage) for stateless hosting.
-- Add pagination and category/era filters on the Artworks page.
 
 ## Project Structure
 
