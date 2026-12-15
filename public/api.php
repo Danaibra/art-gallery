@@ -1,5 +1,12 @@
 <?php
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'fetch') {
+    http_response_code(403);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Invalid request header.']);
+    exit;
+}
+
 require __DIR__ . '/../src/bootstrap.php';
 
 $routes = require __DIR__ . '/../src/routes.php';

@@ -13,6 +13,19 @@ if (!isset($listOfPages[$slug])) {
     http_response_code(404);
     $slug = 'not-found';
 }
+if ($slug === 'artwork' || $slug === 'artist') {
+    $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $found = false;
+    if ($id !== false) {
+        $found = ($slug === 'artwork')
+            ? (new ArtworkRepository($database))->find(0, $id) !== null
+            : (new ArtistRepository($database))->find($id) !== null;
+    }
+    if (!$found) {
+        http_response_code(404);
+        $slug = 'not-found';
+    }
+}
 $page = $listOfPages[$slug];
 
 // Guests get sent to Login; normal users trying to open Admin get sent to Home

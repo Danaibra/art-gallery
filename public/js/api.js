@@ -47,7 +47,7 @@ function readAnswer(status, answer) {
 }
 
 async function send(method, action, params, body) {
-    const options = { method: method, headers: {} };
+    const options = { method: method, headers: {'X-Requested-With': 'fetch',} };
 
     if (body) {
         options.headers['Content-Type'] = 'application/json';
@@ -76,6 +76,7 @@ function upload(action, formData, onProgress) {
     return new Promise(function (resolve, reject) {
         const request = new XMLHttpRequest();
         request.open('POST', buildUrl(action));
+        request.setRequestHeader('X-Requested-With', 'fetch');
 
         request.upload.addEventListener('progress', function (event) {
             if (event.lengthComputable) {

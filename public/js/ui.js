@@ -63,6 +63,10 @@ export async function mountAsync(container, settings) {
             }
             return data;
         } catch (error) {
+            if (error.status === 404) {
+                container.innerHTML = messageHtml(error.message);
+                return null;
+            }
             container.innerHTML = errorHtml(error.message);
             container.querySelector('[data-retry]').addEventListener('click', run);
             return null;
