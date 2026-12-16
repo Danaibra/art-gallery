@@ -29,8 +29,8 @@ class ArtistRepository
 
     public function create($data)
     {
-        $sql = "INSERT INTO artists (name, years, youtube_url, biography, photo)
-                VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO artists (name, years, youtube_url, biography, photo, image_source_url, text_source_url, licence)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         return $this->db->insert($sql, [
             $data['name'],
@@ -38,12 +38,15 @@ class ArtistRepository
             $data['youtube_url'],
             $data['biography'],
             $data['photo'],
+            $data['image_source_url'],
+            $data['text_source_url'],
+            $data['licence'],
         ]);
     }
 
     public function update($id, $data)
     {
-        $sql = "UPDATE artists SET name = ?, years = ?, youtube_url = ?, biography = ?, photo = ?
+        $sql = "UPDATE artists SET name = ?, years = ?, youtube_url = ?, biography = ?, photo = ?, image_source_url = ?, text_source_url = ?, licence = ?
                 WHERE id = ?";
 
         $this->db->execute($sql, [
@@ -52,6 +55,9 @@ class ArtistRepository
             $data['youtube_url'],
             $data['biography'],
             $data['photo'],
+            $data['image_source_url'],
+            $data['text_source_url'],
+            $data['licence'],
             $id,
         ]);
     }

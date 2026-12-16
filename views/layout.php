@@ -4,6 +4,7 @@ $menu = [
     ['artists', 'Artists'],
     ['artworks', 'Artworks'],
     ['games', 'Games'],
+    ['credits', 'Credits'],
     ['help', 'Help'],
     ['search', 'Search'],
 ];

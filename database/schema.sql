@@ -17,6 +17,9 @@ CREATE TABLE artists (
     youtube_url VARCHAR(255) NULL,
     biography TEXT NULL,
     photo VARCHAR(100) NULL,
+    image_source_url VARCHAR(500) NULL,
+    text_source_url VARCHAR(500) NULL,
+    licence VARCHAR(120) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -27,6 +30,9 @@ CREATE TABLE artworks (
     year SMALLINT UNSIGNED NULL,
     description TEXT NULL,
     image VARCHAR(100) NOT NULL,
+    image_source_url VARCHAR(500) NULL,
+    text_source_url VARCHAR(500) NULL,
+    licence VARCHAR(120) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (artist_id) REFERENCES artists (id) ON DELETE CASCADE
 );

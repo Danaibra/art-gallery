@@ -9,6 +9,7 @@ const fillingOfPages = {
     artwork: function () { return import('./fillingOfPages/artwork.js'); },
     games: function () { return import('./fillingOfPages/games.js'); },
     game: function () { return import('./fillingOfPages/game.js'); },
+    credits: function () { return import('./fillingOfPages/credits.js'); },
     profile: function () { return import('./fillingOfPages/profile.js'); },
     admin: function () { return import('./fillingOfPages/admin.js'); },
     login: function () { return import('./fillingOfPages/login.js'); },

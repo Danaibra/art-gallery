@@ -10,6 +10,7 @@ return [
     'artwork' => ['title' => 'Artwork', 'nav' => 'artworks', 'access' => 'public', 'scripts' => [$openSeadragon]],
     'games' => ['title' => 'Games', 'nav' => 'games', 'access' => 'public', 'scripts' => []],
     'game' => ['title' => 'Game', 'nav' => 'games', 'access' => 'public', 'scripts' => [$openSeadragon]],
+    'credits' => ['title' => 'Credits & Sources', 'nav' => 'credits', 'access' => 'public', 'scripts' => []],
     'help' => ['title' => 'Help', 'nav' => 'help', 'access' => 'public', 'scripts' => []],
     'login' => ['title' => 'Login', 'nav' => 'login', 'access' => 'public', 'scripts' => []],
     'profile' => ['title' => 'Profile', 'nav' => 'profile', 'access' => 'user', 'scripts' => []],

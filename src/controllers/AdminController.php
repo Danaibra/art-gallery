@@ -25,12 +25,17 @@ class AdminController
         $title = input('title');
         $artistId = inputInt('artist_id');
         $year = input('year');
+        $imageSourceUrl = input('image_source_url');
+        $textSourceUrl = input('text_source_url');
+        $licence = input('licence');
         $file = uploadedFile('image');
 
         // New artwork needs an uploaded image; editing can keep the old image
         $hasImage = ($existing !== null) || ($file !== null);
         validateRequired([$title, $artistId, $hasImage]);
         validateYear($year);
+        validateOptionalUrl($imageSourceUrl);
+        validateOptionalUrl($textSourceUrl);
 
         $image = '';
         if ($existing !== null) {
@@ -51,6 +56,9 @@ class AdminController
             'year' => $yearValue,
             'description' => input('description'),
             'image' => $image,
+            'image_source_url' => $imageSourceUrl !== '' ? $imageSourceUrl : null,
+            'text_source_url' => $textSourceUrl !== '' ? $textSourceUrl : null,
+            'licence' => $licence !== '' ? $licence : null,
         ];
 
         if ($existing === null) {
@@ -88,10 +96,15 @@ class AdminController
 
         $name = input('name');
         $youtube = input('youtube_url');
+        $imageSourceUrl = input('image_source_url');
+        $textSourceUrl = input('text_source_url');
+        $licence = input('licence');
         $file = uploadedFile('photo');
 
         validateRequired([$name]);
         validateYoutube($youtube);
+        validateOptionalUrl($imageSourceUrl);
+        validateOptionalUrl($textSourceUrl);
 
         $photo = null;
         if ($existing !== null) {
@@ -121,6 +134,9 @@ class AdminController
             'youtube_url' => $youtube,
             'biography' => $biography,
             'photo' => $photo,
+            'image_source_url' => $imageSourceUrl !== '' ? $imageSourceUrl : null,
+            'text_source_url' => $textSourceUrl !== '' ? $textSourceUrl : null,
+            'licence' => $licence !== '' ? $licence : null,
         ];
 
         if ($existing === null) {

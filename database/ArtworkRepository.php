@@ -56,8 +56,8 @@ class ArtworkRepository
 
     public function create($data)
     {
-        $sql = "INSERT INTO artworks (title, artist_id, year, description, image)
-                VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO artworks (title, artist_id, year, description, image, image_source_url, text_source_url, licence)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         return $this->db->insert($sql, [
             $data['title'],
@@ -65,12 +65,15 @@ class ArtworkRepository
             $data['year'],
             $data['description'],
             $data['image'],
+            $data['image_source_url'],
+            $data['text_source_url'],
+            $data['licence'],
         ]);
     }
 
     public function update($id, $data)
     {
-        $sql = "UPDATE artworks SET title = ?, artist_id = ?, year = ?, description = ?, image = ?
+        $sql = "UPDATE artworks SET title = ?, artist_id = ?, year = ?, description = ?, image = ?, image_source_url = ?, text_source_url = ?, licence = ?
                 WHERE id = ?";
 
         $this->db->execute($sql, [
@@ -79,6 +82,9 @@ class ArtworkRepository
             $data['year'],
             $data['description'],
             $data['image'],
+            $data['image_source_url'],
+            $data['text_source_url'],
+            $data['licence'],
             $id,
         ]);
     }

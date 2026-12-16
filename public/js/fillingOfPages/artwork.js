@@ -7,6 +7,25 @@ const container = document.getElementById('artwork-detail');
 const params = new URLSearchParams(location.search);
 const id = params.get('id');
 
+function renderCredit(artwork) {
+    const parts = [];
+
+    if (artwork.image_source_url) {
+        parts.push('<a href="' + escapeHtml(artwork.image_source_url) + '" target="_blank" rel="noopener noreferrer">Image source</a>');
+    }
+    if (artwork.text_source_url) {
+        parts.push('<a href="' + escapeHtml(artwork.text_source_url) + '" target="_blank" rel="noopener noreferrer">Text source</a>');
+    }
+    if (artwork.licence) {
+        parts.push('Licence: ' + escapeHtml(artwork.licence));
+    }
+
+    if (parts.length === 0) {
+        return '';
+    }
+    return '<p class="text-muted small mt-3 mb-0">' + parts.join(' · ') + '</p>';
+}
+
 function renderArtwork(artwork) {
     let year = '';
     if (artwork.year) {
@@ -30,6 +49,7 @@ function renderArtwork(artwork) {
                 </p>
                 <p class="detail-text">${escapeHtml(description)}</p>
                 ${heartButton(artwork, 'heart-inline')}
+                ${renderCredit(artwork)}
             </div>
         </div>`;
 }

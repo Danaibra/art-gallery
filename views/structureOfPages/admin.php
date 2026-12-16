@@ -65,6 +65,25 @@ function formActions($submitLabel)
                 <img class="preview d-none mt-3" data-preview alt="Selected image preview">
             </div>
             <div class="col-12">
+                <div class="border rounded p-3 bg-light">
+                    <h2 class="h6 mb-3">Sources &amp; Licence</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="artwork-image-source">Image source URL</label>
+                            <input class="form-control" id="artwork-image-source" name="image_source_url" type="url" maxlength="500" placeholder="https://...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="artwork-text-source">Description text source URL</label>
+                            <input class="form-control" id="artwork-text-source" name="text_source_url" type="url" maxlength="500" placeholder="https://...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="artwork-licence">Licence</label>
+                            <input class="form-control" id="artwork-licence" name="licence" type="text" maxlength="120" placeholder="e.g. Public Domain / CC0, CC BY-SA 4.0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
                 <?php formActions('Post'); ?>
             </div>
         </form>
@@ -98,6 +117,25 @@ function formActions($submitLabel)
                 <label class="form-label" for="artist-photo">Artist photo (JPG or PNG, max 5 MB)</label>
                 <input class="form-control" id="artist-photo" name="photo" type="file" accept="image/jpeg,image/png">
                 <img class="preview d-none mt-3" data-preview alt="Selected photo preview">
+            </div>
+            <div class="col-12">
+                <div class="border rounded p-3 bg-light">
+                    <h2 class="h6 mb-3">Sources &amp; Licence</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="artist-image-source">Photo source URL</label>
+                            <input class="form-control" id="artist-image-source" name="image_source_url" type="url" maxlength="500" placeholder="https://...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="artist-text-source">Biography text source URL</label>
+                            <input class="form-control" id="artist-text-source" name="text_source_url" type="url" maxlength="500" placeholder="https://...">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="artist-licence">Licence</label>
+                            <input class="form-control" id="artist-licence" name="licence" type="text" maxlength="120" placeholder="e.g. Public Domain / CC0, CC BY-SA 4.0">
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="col-12">
                 <?php formActions('Add artist'); ?>

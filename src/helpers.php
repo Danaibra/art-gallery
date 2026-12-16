@@ -186,6 +186,13 @@ function validateYoutube($url)
     }
 }
 
+function validateOptionalUrl($url)
+{
+    if ($url !== '' && (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $url))) {
+        throw new HttpException('Please enter a valid http(s) URL.', 422);
+    }
+}
+
 function saveImage($file, $settings)
 {
     $tooBig = false;
@@ -272,6 +279,9 @@ function presentArtist($row)
         'youtube_url' => $row['youtube_url'],
         'youtube_id' => youtubeId($row['youtube_url']),
         'photo_url' => uploadUrl($row['photo']),
+        'image_source_url' => $row['image_source_url'] ?? null,
+        'text_source_url' => $row['text_source_url'] ?? null,
+        'licence' => $row['licence'] ?? null,
         'works' => $works,
     ];
 }
@@ -286,6 +296,9 @@ function presentArtwork($row)
         'artist_id' => (int) $row['artist_id'],
         'artist_name' => $row['artist_name'],
         'image_url' => uploadUrl($row['image']),
+        'image_source_url' => $row['image_source_url'] ?? null,
+        'text_source_url' => $row['text_source_url'] ?? null,
+        'licence' => $row['licence'] ?? null,
         'is_favorite' => (bool) $row['is_favorite'],
     ];
 }

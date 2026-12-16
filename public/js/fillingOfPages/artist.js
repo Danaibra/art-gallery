@@ -9,6 +9,25 @@ function loadArtist() {
     return Api.get('artists.get', { id: id });
 }
 
+function renderCredit(artist) {
+    const parts = [];
+
+    if (artist.image_source_url) {
+        parts.push('<a href="' + escapeHtml(artist.image_source_url) + '" target="_blank" rel="noopener noreferrer">Photo source</a>');
+    }
+    if (artist.text_source_url) {
+        parts.push('<a href="' + escapeHtml(artist.text_source_url) + '" target="_blank" rel="noopener noreferrer">Biography source</a>');
+    }
+    if (artist.licence) {
+        parts.push('Licence: ' + escapeHtml(artist.licence));
+    }
+
+    if (parts.length === 0) {
+        return '';
+    }
+    return '<p class="text-muted small mt-2 mb-0">' + parts.join(' · ') + '</p>';
+}
+
 function renderInfo(artist) {
     let biography = 'No biography available';
     if (artist.biography) {
@@ -21,6 +40,7 @@ function renderInfo(artist) {
             <div>
                 <h1 class="h2">${escapeHtml(artist.name)}</h1>
                 <p class="mb-0 detail-text">${escapeHtml(biography)}</p>
+                ${renderCredit(artist)}
             </div>
         </div>`;
 }
