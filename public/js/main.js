@@ -3,17 +3,17 @@ import { avatar, circleSkeleton, escapeHtml, mountAsync, renderList } from './ui
 
 // Loads only the JavaScript file for the page that is currently open
 const fillingOfPages = {
-    artists: function () { return import('./fillingOfPages/artists.js'); },
-    artist: function () { return import('./fillingOfPages/artist.js'); },
-    artworks: function () { return import('./fillingOfPages/artworks.js'); },
-    artwork: function () { return import('./fillingOfPages/artwork.js'); },
-    games: function () { return import('./fillingOfPages/games.js'); },
-    game: function () { return import('./fillingOfPages/game.js'); },
-    credits: function () { return import('./fillingOfPages/credits.js'); },
-    profile: function () { return import('./fillingOfPages/profile.js'); },
-    admin: function () { return import('./fillingOfPages/admin.js'); },
-    login: function () { return import('./fillingOfPages/login.js'); },
-    help: function () { return import('./fillingOfPages/help.js'); },
+    artists: function () { return import('./fillingOfPages/artists.js?v=2'); },
+    artist: function () { return import('./fillingOfPages/artist.js?v=2'); },
+    artworks: function () { return import('./fillingOfPages/artworks.js?v=2'); },
+    artwork: function () { return import('./fillingOfPages/artwork.js?v=2'); },
+    games: function () { return import('./fillingOfPages/games.js?v=2'); },
+    game: function () { return import('./fillingOfPages/game.js?v=2'); },
+    credits: function () { return import('./fillingOfPages/credits.js?v=2'); },
+    profile: function () { return import('./fillingOfPages/profile.js?v=2'); },
+    admin: function () { return import('./fillingOfPages/admin.js?v=2'); },
+    login: function () { return import('./fillingOfPages/login.js?v=2'); },
+    help: function () { return import('./fillingOfPages/help.js?v=2'); },
 };
 
 function popularArtist(artist) {
