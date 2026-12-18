@@ -2,7 +2,9 @@
 $faqs = [
     ['How do I save an artwork?', 'Tap the heart on any artwork. Find it later in Profile, under Saved artworks.'],
     ['How does the AI recommendation work?', 'On the Artworks page, describe what you like, for example calm landscapes in blue. The AI compares your description with the gallery and shows the best matching paintings.'],
-    ['How do I play the games?', 'Open Games and press Play. In Puzzle, click two pieces to swap them until the painting is complete. In Zoom, drag to look around and tap the centre of the painting.'],
+    ['How do I play the games?', 'Open Games and press Play.
+                                  In Puzzle, click the centre of a piece to rotate it, or click its edge to flip it over. Adjust every piece until the painting is facing the right way.
+                                  In Zoom, the painting is zoomed in. Drag to look around, then tap the centre of the painting.'],
     ['I forgot my password', 'Open the Login page, choose Forgot password?, enter your email and we will send you a link to reset it.'],
 ];
 ?>
