@@ -14,6 +14,10 @@
         </div>
     </form>
 
+    <p class="text-muted small mt-2 mb-0">
+        Powered by Google Gemini. Please only enter artwork preferences and do not include personal data.
+    </p>
+
     <div class="mt-2" id="ai-status" role="alert"></div>
 
     <p class="text-muted mt-3 mb-0 d-none" id="ai-reason"></p>
