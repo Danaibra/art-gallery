@@ -1,5 +1,5 @@
 import { Api } from '../api.js';
-import { artworkCard, cardSkeleton, errorHtml, mountAsync, renderList, setBusy } from '../ui.js';
+import { artworkCard, cardSkeleton, errorHtml, escapeHtml, mountAsync, renderList, setBusy } from '../ui.js';
 import { bindFavorites } from '../interactive/favorites.js';
 
 const grid = document.getElementById('artwork-grid');
@@ -60,8 +60,12 @@ async function recommend() {
         }
         resetButton.classList.remove('d-none');
     } catch (error) {
-        status.innerHTML = errorHtml(error.message);
-        status.querySelector('[data-retry]').addEventListener('click', recommend);
+        if (error.status === 429 || error.status === 422) {
+            status.innerHTML = '<p class="text-danger mb-0">' + escapeHtml(error.message) + '</p>';
+        } else {
+            status.innerHTML = errorHtml(error.message);
+            status.querySelector('[data-retry]').addEventListener('click', recommend);
+        }
     } finally {
         setBusy(submitButton, false);
     }

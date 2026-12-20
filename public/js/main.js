@@ -5,7 +5,7 @@ import { avatar, circleSkeleton, escapeHtml, mountAsync, renderList } from './ui
 const fillingOfPages = {
     artists: function () { return import('./fillingOfPages/artists.js?v=2'); },
     artist: function () { return import('./fillingOfPages/artist.js?v=2'); },
-    artworks: function () { return import('./fillingOfPages/artworks.js?v=2'); },
+    artworks: function () { return import('./fillingOfPages/artworks.js?v=3'); },
     artwork: function () { return import('./fillingOfPages/artwork.js?v=2'); },
     games: function () { return import('./fillingOfPages/games.js?v=2'); },
     game: function () { return import('./fillingOfPages/game.js?v=2'); },
