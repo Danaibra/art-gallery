@@ -135,6 +135,70 @@ function requireAccess($access)
     }
 }
 
+function csrfToken()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function verifyCsrfToken()
+{
+    $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    if (!is_string($token) || !hash_equals(csrfToken(), $token)) {
+        throw new HttpException('Invalid security token. Please refresh the page.', 403);
+    }
+}
+
+function clientIp()
+{
+    return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+}
+
+function enforceRateLimit($key, $maxAttempts, $windowSeconds)
+{
+    $file = sys_get_temp_dir() . '/art_gallery_rl_' . hash('sha256', $key) . '.json';
+    $handle = @fopen($file, 'c+');
+    if (!$handle) {
+        return;
+    }
+
+    if (!flock($handle, LOCK_EX)) {
+        fclose($handle);
+        return;
+    }
+
+    $now = time();
+    $raw = stream_get_contents($handle);
+    $timestamps = json_decode($raw ?: '[]', true);
+    if (!is_array($timestamps)) {
+        $timestamps = [];
+    }
+
+    $cutoff = $now - $windowSeconds;
+    $recent = [];
+    foreach ($timestamps as $ts) {
+        if (is_int($ts) && $ts > $cutoff) {
+            $recent[] = $ts;
+        }
+    }
+
+    if (count($recent) >= $maxAttempts) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        throw new HttpException('Too many requests. Please wait a few minutes and try again.', 429);
+    }
+
+    $recent[] = $now;
+    ftruncate($handle, 0);
+    rewind($handle);
+    fwrite($handle, json_encode($recent));
+    fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+}
+
 function validateRequired($values, $message = 'Please fill in all required fields.')
 {
     foreach ($values as $value) {

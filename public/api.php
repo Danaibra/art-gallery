@@ -24,6 +24,18 @@ try {
         throw new HttpException('Method not allowed.', 405);
     }
 
+    if ($route['method'] === 'POST') {
+        verifyCsrfToken();
+    }
+
+    if ($action === 'auth.login') {
+        enforceRateLimit('login:' . clientIp(), 10, 300);
+    } elseif ($action === 'auth.forgot' || $action === 'auth.reset') {
+        enforceRateLimit('auth_reset:' . clientIp(), 5, 600);
+    } elseif ($action === 'recommend') {
+        enforceRateLimit('recommend:' . clientIp(), 10, 300);
+    }
+
     requireAccess($route['access']);
 
     $data = call_user_func($route['handler']);

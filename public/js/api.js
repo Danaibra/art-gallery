@@ -2,6 +2,11 @@ const ENDPOINT = 'api.php';
 const LOGIN_URL = 'index.php?page=login';
 const HOME_URL = 'index.php?page=home';
 
+function getCsrfToken() {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? meta.content : '';
+}
+
 export class ApiError extends Error {
     constructor(message, status) {
         super(message);
@@ -47,7 +52,11 @@ function readAnswer(status, answer) {
 }
 
 async function send(method, action, params, body) {
-    const options = { method: method, headers: {'X-Requested-With': 'fetch',} };
+    const options = { method: method, headers: { 'X-Requested-With': 'fetch' } };
+
+    if (method === 'POST') {
+        options.headers['X-CSRF-Token'] = getCsrfToken();
+    }
 
     if (body) {
         options.headers['Content-Type'] = 'application/json';
@@ -76,6 +85,7 @@ function upload(action, formData, onProgress) {
     return new Promise(function (resolve, reject) {
         const request = new XMLHttpRequest();
         request.open('POST', buildUrl(action));
+        request.setRequestHeader('X-CSRF-Token', getCsrfToken());
         request.setRequestHeader('X-Requested-With', 'fetch');
 
         request.upload.addEventListener('progress', function (event) {
