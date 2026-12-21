@@ -71,6 +71,15 @@ async function recommend() {
     }
 }
 
+promptInput.addEventListener('input', function () {
+    const wish = promptInput.value.trim();
+    if (wish.length > 300) {
+        status.innerHTML = '<p class="text-danger mb-0">Please keep your description under 300 characters.</p>';
+    } else if (wish !== '') {
+        status.textContent = '';
+    }
+});
+
 form.addEventListener('submit', function (event) {
     event.preventDefault();
     recommend();

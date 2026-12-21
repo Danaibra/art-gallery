@@ -1,5 +1,7 @@
 import { Api } from '../api.js';
-import { setBusy } from '../ui.js';
+import { setBusy, setFieldError } from '../ui.js';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const views = document.querySelectorAll('[data-view]');
 const tabs = document.querySelectorAll('[data-tab]');
@@ -32,11 +34,63 @@ function showMessage(element, text, colorClass) {
     element.classList.add(colorClass);
 }
 
+function validateField(form, field) {
+    const action = form.dataset.action;
+    const value = field.value.trim();
+    const raw = field.value;
+
+    if (field.name === 'name') {
+        return setFieldError(field, value === '' ? 'Please enter your name.' : '');
+    }
+
+    if (field.name === 'email') {
+        if (value === '') {
+            return setFieldError(field, 'Please enter your email address.');
+        }
+        return setFieldError(field, EMAIL_RE.test(value) ? '' : 'Please enter a valid email address.');
+    }
+
+    if (field.name === 'password') {
+        if (raw.trim() === '') {
+            return setFieldError(field, 'Please enter your password.');
+        }
+        if ((action === 'auth.register' || action === 'auth.reset') && raw.length < 8) {
+            return setFieldError(field, 'Password must be at least 8 characters.');
+        }
+        return setFieldError(field, '');
+    }
+
+    if (field.name === 'confirm_password') {
+        const pass = form.elements.namedItem('password').value;
+        if (raw.trim() === '') {
+            return setFieldError(field, 'Please confirm your password.');
+        }
+        return setFieldError(field, raw === pass ? '' : 'Passwords do not match.');
+    }
+
+    return true;
+}
+
+function validateForm(form) {
+    let valid = true;
+    const fields = form.querySelectorAll('input:not([type="hidden"])');
+    for (let i = 0; i < fields.length; i++) {
+        if (!validateField(form, fields[i])) {
+            valid = false;
+        }
+    }
+    return valid;
+}
+
 async function submitForm(form) {
     const message = form.querySelector('[data-message]');
     const button = form.querySelector('button[type="submit"]');
 
     message.textContent = '';
+    if (!validateForm(form)) {
+        return;
+    }
+
     setBusy(button, true);
 
     try {
@@ -82,9 +136,24 @@ for (let i = 0; i < switchers.length; i++) {
 
 const forms = document.querySelectorAll('form[data-action]');
 for (let i = 0; i < forms.length; i++) {
-    forms[i].addEventListener('submit', function (event) {
+    const form = forms[i];
+    const fields = form.querySelectorAll('input:not([type="hidden"])');
+    for (let j = 0; j < fields.length; j++) {
+        const field = fields[j];
+        field.addEventListener('input', function () {
+            validateField(form, field);
+            if (field.name === 'password' && form.elements.namedItem('confirm_password') && form.elements.namedItem('confirm_password').value !== '') {
+                validateField(form, form.elements.namedItem('confirm_password'));
+            }
+        });
+        field.addEventListener('blur', function () {
+            validateField(form, field);
+        });
+    }
+
+    form.addEventListener('submit', function (event) {
         event.preventDefault();
-        submitForm(forms[i]);
+        submitForm(form);
     });
 }
 

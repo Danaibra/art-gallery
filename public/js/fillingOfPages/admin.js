@@ -1,5 +1,17 @@
 import { Api } from '../api.js';
-import { avatar, cardSkeleton, escapeHtml, mountAsync, renderList, rowSkeleton, setBusy } from '../ui.js';
+import { avatar, cardSkeleton, escapeHtml, mountAsync, renderList, rowSkeleton, setBusy, setFieldError } from '../ui.js';
+
+const YOUTUBE_RE = /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)[A-Za-z0-9_-]{11}/;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+function isValidHttpUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+    } catch (error) {
+        return false;
+    }
+}
 
 function artworkItem(artwork) {
     return `
@@ -81,10 +93,68 @@ class ResourceManager {
         this.items = {};
 
         this.bindEditEvents();
+        this.bindValidationEvents();
         this.bindSaveEvents();
         this.bindDeleteEvents();
 
         this.loadList();
+    }
+
+    bindValidationEvents() {
+        const fields = this.form.querySelectorAll('input:not([type="hidden"]), select, textarea');
+        for (let i = 0; i < fields.length; i++) {
+            const field = fields[i];
+            const eventName = (field.tagName === 'SELECT' || field.type === 'file') ? 'change' : 'input';
+            field.addEventListener(eventName, () => this.validateField(field));
+            field.addEventListener('blur', () => this.validateField(field));
+        }
+    }
+
+    validateField(field) {
+        const value = field.value.trim();
+
+        if (field.name === 'title' || field.name === 'name') {
+            return setFieldError(field, value === '' ? 'This field is required.' : '');
+        }
+        if (field.name === 'artist_id') {
+            return setFieldError(field, value === '' ? 'Please select a painter.' : '');
+        }
+        if (field.name === 'year') {
+            return setFieldError(field, value !== '' && !/^\d{4}$/.test(value) ? 'Please enter the year as YYYY.' : '');
+        }
+        if (field.name === 'youtube_url') {
+            return setFieldError(field, value !== '' && !YOUTUBE_RE.test(value) ? 'Please enter a valid YouTube link.' : '');
+        }
+        if (field.name === 'image_source_url' || field.name === 'text_source_url') {
+            return setFieldError(field, value !== '' && !isValidHttpUrl(value) ? 'Please enter a valid http(s) URL.' : '');
+        }
+        if (field.type === 'file') {
+            const file = field.files[0];
+            if (!file) {
+                const required = field.name === 'image' && this.section.dataset.mode === 'create';
+                return setFieldError(field, required ? 'Please choose an image file.' : '');
+            }
+            if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+                return setFieldError(field, 'Only JPG or PNG files are allowed.');
+            }
+            if (file.size > MAX_IMAGE_BYTES) {
+                return setFieldError(field, 'Maximum size is 5 MB.');
+            }
+            return setFieldError(field, '');
+        }
+
+        return true;
+    }
+
+    validateForm() {
+        let valid = true;
+        const fields = this.form.querySelectorAll('input:not([type="hidden"]), select, textarea');
+        for (let i = 0; i < fields.length; i++) {
+            if (!this.validateField(fields[i])) {
+                valid = false;
+            }
+        }
+        return valid;
     }
 
     loadList() {
@@ -151,6 +221,10 @@ class ResourceManager {
 
     reset() {
         this.form.reset();
+        const fields = this.form.querySelectorAll('input, select, textarea');
+        for (let i = 0; i < fields.length; i++) {
+            setFieldError(fields[i], '');
+        }
         this.errorBox.textContent = '';
         this.progressBox.classList.add('d-none');
         this.setPreview(null);
@@ -166,6 +240,9 @@ class ResourceManager {
 
     async save(submitButton) {
         this.errorBox.textContent = '';
+        if (!this.validateForm()) {
+            return;
+        }
         setBusy(submitButton, true);
 
         try {

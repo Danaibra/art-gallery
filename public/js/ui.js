@@ -184,3 +184,28 @@ export function setBusy(button, busy) {
         button.insertAdjacentHTML('afterbegin', '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>');
     }
 }
+
+export function setFieldError(field, message) {
+    const anchor = field.closest('.input-group') || field;
+    const next = anchor.nextElementSibling;
+    const existing = next && next.classList.contains('invalid-feedback') ? next : null;
+
+    if (message) {
+        field.classList.add('is-invalid');
+        if (existing) {
+            existing.textContent = message;
+        } else {
+            const feedback = document.createElement('div');
+            feedback.className = 'invalid-feedback d-block';
+            feedback.textContent = message;
+            anchor.insertAdjacentElement('afterend', feedback);
+        }
+        return false;
+    }
+
+    field.classList.remove('is-invalid');
+    if (existing) {
+        existing.remove();
+    }
+    return true;
+}

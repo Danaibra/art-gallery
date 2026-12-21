@@ -5,14 +5,14 @@ import { avatar, circleSkeleton, escapeHtml, mountAsync, renderList } from './ui
 const fillingOfPages = {
     artists: function () { return import('./fillingOfPages/artists.js?v=2'); },
     artist: function () { return import('./fillingOfPages/artist.js?v=2'); },
-    artworks: function () { return import('./fillingOfPages/artworks.js?v=3'); },
+    artworks: function () { return import('./fillingOfPages/artworks.js?v=4'); },
     artwork: function () { return import('./fillingOfPages/artwork.js?v=2'); },
     games: function () { return import('./fillingOfPages/games.js?v=2'); },
     game: function () { return import('./fillingOfPages/game.js?v=2'); },
     credits: function () { return import('./fillingOfPages/credits.js?v=2'); },
     profile: function () { return import('./fillingOfPages/profile.js?v=2'); },
-    admin: function () { return import('./fillingOfPages/admin.js?v=2'); },
-    login: function () { return import('./fillingOfPages/login.js?v=2'); },
+    admin: function () { return import('./fillingOfPages/admin.js?v=3'); },
+    login: function () { return import('./fillingOfPages/login.js?v=3'); },
     help: function () { return import('./fillingOfPages/help.js?v=2'); },
 };
 
@@ -34,6 +34,21 @@ function initHeader() {
 
         if (!searchForm.hidden) {
             searchForm.elements.q.focus();
+        }
+    });
+
+    searchForm.addEventListener('submit', function (event) {
+        const query = searchForm.elements.q.value.trim();
+        if (query === '') {
+            event.preventDefault();
+            searchForm.elements.q.classList.add('is-invalid');
+            searchForm.elements.q.focus();
+        }
+    });
+
+    searchForm.elements.q.addEventListener('input', function () {
+        if (searchForm.elements.q.value.trim() !== '') {
+            searchForm.elements.q.classList.remove('is-invalid');
         }
     });
 
