@@ -1,5 +1,5 @@
 const IMAGE_PREFIX = 'https://cdn.jsdelivr.net/npm/openseadragon@4.1.0/build/openseadragon/images/';
-
+//created with ai assistance
 export function createViewer(element, imageUrl, extraOptions) {
     const options = {
         element: element,

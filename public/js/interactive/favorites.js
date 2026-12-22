@@ -11,7 +11,7 @@ export function setHeart(button, active) {
         button.textContent = '♡';
     }
 }
-
+//created with ai assistance
 // Listen on the parent container so heart buttons work even on cards loaded later
 export function bindFavorites(container, onChange) {
     container.addEventListener('click', async function (event) {

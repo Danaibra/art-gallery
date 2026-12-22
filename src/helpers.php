@@ -381,7 +381,7 @@ function e($value)
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
-
+//created with ai assistance
 function sendSmtpMail($to, $subject, $body, $mail)
 {
     if (empty($mail['host']) || empty($mail['username']) || empty($mail['password']) || $mail['password'] === 'your-app-password') {

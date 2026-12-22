@@ -85,7 +85,7 @@ function flipTile(tile) {
     tile.flipAngle = tile.flipAngle + 180;
     showTile(tile);
 }
-
+//created with ai assistance
 function turnTile(tile) {
     // When a tile is flipped over, rotating right looks like rotating left, so reverse the angle
     if (isBackUp(tile)) {
@@ -95,7 +95,7 @@ function turnTile(tile) {
     }
     showTile(tile);
 }
-
+//created with ai assistance
 // Solved when every tile is back to 0 degrees (or 360, 720, etc.)
 function isSolved(tiles) {
     for (let i = 0; i < tiles.length; i++) {

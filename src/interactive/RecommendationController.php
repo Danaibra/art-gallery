@@ -90,7 +90,7 @@ class RecommendationController
         $text .= "\nVisitor wish: " . $wish;
         return $text;
     }
-
+    //created with ai assistance
     private function askGemini($prompt)
     {
         if (empty($this->gemini['key'])) {
