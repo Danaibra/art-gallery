@@ -10,17 +10,11 @@ Web application for exploring classical paintings and artists, saving favourites
 - **Gemini AI Recommendations:** Describe artwork preferences on the Artworks page to get curated recommendations from the gallery catalogue, with a privacy notice and server-side ID validation.
 - **User Accounts & Favourites:** Register, log in (with password visibility toggle), reset forgotten passwords via email (SMTP), and save favourite artworks to your Profile.
 - **Interactive Games:**
-<<<<<<< HEAD
   - **Puzzle:** Flip and rotate 4×4 painting tiles into the correct orientation (HTML5 Canvas & CSS3 3D transforms).
   - **Zoom:** Pan around a zoomed-in painting and find its centre (OpenSeadragon).
 - **Admin Panel:** Create, edit, and delete artists and artworks with image upload validation (JPG/PNG, max 5 MB) and source/licence fields.
 - **Credits & Sources:** Display image/text sources and licences on artist and artwork pages and on the dedicated Credits page.
 - **Validation & Security:** Real-time client-side and server-side UTF-8 validation, PDO prepared statements, `HttpOnly` / `SameSite=Lax` session cookies, CSRF token verification, and IP-based rate limiting on login, password reset, and the Gemini AI endpoint.
-=======
-  - **Puzzle:** Flip and rotate painting (16 pieces) tiles into the correct orientation.
-  - **Zoom:** Pan around a zoomed-in painting and find its centre.
-- **Admin Panel:** Create, edit, and delete artists and artworks with image upload validation (JPG/PNG, max 5 MB).
->>>>>>> 53454a496177ae54506f84b93c5216fcba3a9a16
 
 ## Configuration & Setup
 
