@@ -39,7 +39,7 @@ $config = [
         [
             'id' => 'puzzle',
             'title' => 'Puzzle',
-            'description' => 'Assemble the painting from 9 pieces.',
+            'description' => 'Flip and rotate the 16 tiles until the painting is right side up.',
             'difficulty' => 'Easy',
         ],
         [
